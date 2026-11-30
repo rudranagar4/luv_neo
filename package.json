@@ -10,7 +10,34 @@
     "build:electron": "tsc -p tsconfig.electron.json",
     "build:all": "npm run build && npm run build:electron",
     "start": "node scripts/run-electron.cjs",
-    "dev:app": "node scripts/dev.js"
+    "dev:app": "node scripts/dev.js",
+    "dist": "npm run build:all && electron-builder --win",
+    "dist:portable": "npm run build:all && electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.luvneo.assistant",
+    "productName": "Luv-Neo",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "public/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "public/logo.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
   },
   "dependencies": {
     "clsx": "^2.1.1",
