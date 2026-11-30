@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply m-0 p-0 overflow-hidden select-none bg-transparent text-slate-900 antialiased font-sans;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+/* Frosted glass custom scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(71, 85, 105, 0.5);
+}
+
+/* Draggable app regions */
+.app-drag-region {
+  -webkit-app-region: drag;
+}
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Subtle animations */
+@keyframes wave-bounce {
+  0%, 100% { height: 4px; }
+  50% { height: 16px; }
+}
+
+.animate-wave-1 { animation: wave-bounce 0.8s ease-in-out infinite 0.1s; }
+.animate-wave-2 { animation: wave-bounce 0.8s ease-in-out infinite 0.3s; }
+.animate-wave-3 { animation: wave-bounce 0.8s ease-in-out infinite 0.2s; }
+.animate-wave-4 { animation: wave-bounce 0.8s ease-in-out infinite 0.4s; }
